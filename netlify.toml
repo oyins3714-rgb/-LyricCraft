@@ -1,0 +1,56 @@
+[build]
+  command = "npm run build"
+  functions = "netlify/functions"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"                                                                                                                                                            to = "/index.html"
+  status = 200
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+```
+
+**Step 10: Create Environment Variables File**
+
+Create `.env` in the root directory:
+```
+ANTHROPIC_API_KEY=your_api_key_here
+# or
+OPENAI_API_KEY=your_api_key_here
+```
+
+Create `.env.example` for documentation:
+```
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+```
+
+**Step 11: Update .gitignore**
+
+Add to `.gitignore`:
+```
+# dependencies
+node_modules/
+
+# production
+dist/
+build/
+
+# environment variables
+.env
+.env.local
+
+# netlify
+.netlify/
+
+# misc
+.DS_Store
+*.log     
